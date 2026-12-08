@@ -429,7 +429,11 @@ const PICKER = [["AI Visuals", "AI Videos"], ["Commercial Films", "Short Films"]
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-WORKS.forEach(w => { w.parts = w.parts || [{ poster: w.poster, video: w.video, alt: w.alt }]; w.part = 0; });
+WORKS.forEach((w, i) => {
+  w.parts = w.parts || [{ poster: w.poster, video: w.video, alt: w.alt }]; w.part = 0;
+  w.no = String(i + 1).padStart(2, "0");   /* numbers follow the order above */
+  if (w.info !== ABOUT) w.info.eyebrow = `${w.no} · ${w.year}`;
+});
 $("who").textContent = SITE.who;
 $("order").href = "mailto:" + SITE.email;
 
@@ -674,6 +678,12 @@ $("order").addEventListener("click", e => {
 /* ================= PROJECTS PAGE =================
    Separate from WORK. Add a project: put files in assets/projects (thumb) and assets (video), then add a line here. */
 const PROJECTS = [
+  /* newest */
+  { title: "I Have Nothing to Wear", type: "Fashion film", thumb: "assets/poster-n1.webp", video: "assets/video-n1.mp4", pos: "50% 28%" },
+  { title: "It’s Snowing", type: "Illustrated Christmas animation", thumb: "assets/poster-n2.webp", video: "assets/video-n2.mp4", pos: "50% 45%" },
+  { title: "Resort Style", type: "Winter fashion film", thumb: "assets/poster-n3.webp", video: "assets/video-n3.mp4", pos: "50% 35%" },
+  { title: "Through the Keyhole", type: "Fashion film", thumb: "assets/poster-n4.webp", video: "assets/video-n4.mp4", pos: "50% 40%" },
+  { title: "Armenian Grandfather", type: "Animated short film", thumb: "assets/poster-n5.webp", video: "assets/video-n5.mp4", wide: true, pos: "50% 45%" },
   { title: "Christmas Film · Part 1", type: "Short film", thumb: "assets/projects/christmas-1.webp", video: "assets/video-05-1.mp4" },
   { title: "Christmas Film · Part 2", type: "Short film", thumb: "assets/projects/christmas-2.webp", video: "assets/video-05-2.mp4" },
   { title: "Christmas Film · Part 3", type: "Short film", thumb: "assets/projects/christmas-3.webp", video: "assets/video-05-3.mp4" },
