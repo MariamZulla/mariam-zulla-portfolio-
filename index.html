@@ -92,6 +92,14 @@ a{color:inherit}
 .ab a{color:var(--accent);text-decoration:none;word-break:break-all}
 .ab a:hover{text-decoration:underline}
 .ab .big{font-size:20px;letter-spacing:-.02em;line-height:1.35}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+.cert{display:grid;gap:8px;text-decoration:none;color:var(--ink)!important;min-width:0}
+.cert img,.cert .ph{width:100%;aspect-ratio:1287/910;object-fit:cover;border-radius:6px;border:1px solid var(--rule);display:block;max-width:100%}
+a.cert:hover img{border-color:var(--accent)}
+.cert .ph{display:grid;place-items:center;border-style:dashed;color:var(--muted);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.cert .ct{display:grid;gap:2px;font-size:14px;line-height:1.35}
+.cert small{color:var(--muted);font-size:10.5px}
+.verify{font-size:13px;margin-top:10px!important;color:var(--muted)}
 .clockwrap{display:grid;place-items:center;min-height:0}
 #clock{width:100%;max-width:560px;max-height:100%;height:auto;overflow:visible}
 #clock .tick{font-family:var(--mono);font-size:11px;fill:var(--muted)}
@@ -338,7 +346,19 @@ a{color:inherit}
         <dt class="label" aria-hidden="true"></dt>
         <dd><img class="me" src="assets/about/mariam.webp" alt="Mariam Zulla" loading="lazy"></dd>
         <dt class="label">Education</dt>
-        <dd>Completed Art Directing and Art Directing Advanced courses at HUVA Academy, under the mentorship of AIwithAni.</dd>
+        <dd>Completed the Vibe Directing course at HUVA Academy, under the mentorship of AIwithAni. Currently finishing the Advanced course — certificate coming soon.</dd>
+        <dt class="label">Certificates</dt>
+        <dd><div class="certs">
+          <a class="cert" href="assets/about/huva-certificate.pdf" target="_blank" rel="noopener">
+            <img src="assets/about/cert.webp" alt="HUVA Academy certificate of completion, Mariam Zulalyan" loading="lazy">
+            <span class="ct"><b>Vibe Directing</b><small class="label">HUVA Certified Content Creator · 30 Oct 2026</small></span>
+          </a>
+          <div class="cert soon">
+            <span class="ph label">Coming soon</span>
+            <span class="ct"><b>Advanced Course</b><small class="label">Certificate coming soon</small></span>
+          </div>
+        </div>
+        <p class="verify">Verify: <a href="https://huva.io/verify/VD20260012" target="_blank" rel="noopener">huva.io/verify/VD20260012</a></p></dd>
         <dt class="label">Creative focus</dt>
         <dd><ul><li>AI Visual Creation</li><li>AI Video Production</li><li>Commercial Films</li><li>Short Films</li><li>Social Media Content</li><li>Creative Storytelling</li></ul></dd>
         <dt class="label">Capabilities</dt>
