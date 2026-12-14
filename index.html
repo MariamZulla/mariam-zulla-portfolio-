@@ -65,6 +65,7 @@ a{color:inherit}
 .pola.away{filter:blur(3px);opacity:.55;transform:translate(-50%,-46%) scale(.94) rotate(var(--r))}
 .pola.gone{opacity:0;filter:blur(6px);transition:opacity .8s,filter .8s}
 .pola img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;max-width:100%}
+.pola.wide img{aspect-ratio:16/9}
 @keyframes drift{to{translate:0 -10px;rotate:1.5deg}}
 .atag{position:absolute;left:50%;top:30%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap}
 .atag i{width:12px;height:12px;background:var(--accent);display:block}
@@ -422,7 +423,10 @@ const WORKS = [
 ];
 const INSTAGRAM = "https://www.instagram.com/";
 /* Small photos on the About page (characters, locations). Add or remove files freely. */
-const ABOUT_PHOTOS = ["p01","p02","p03","p04","p05","p06","p07","p08","p09","p11","p12","p13","p14","p15","p16"].map(n => `assets/about/${n}.webp`);
+const OLD_PHOTOS = ["p01","p02","p03","p04","p05","p06","p07","p08","p09","p11","p12","p13","p14","p15","p16"];
+const NEW_PHOTOS = ["q01","q02","q03","q04","q05","q06","q07","q08","q09","q10","q11","q12","q13"];   /* wide character sheets & locations */
+/* mix old and new so both keep appearing */
+const ABOUT_PHOTOS = OLD_PHOTOS.flatMap((n, i) => NEW_PHOTOS[i] ? [NEW_PHOTOS[i], n] : [n]).map(n => `assets/about/${n}.webp`);
 const ARC_WORDS = "From imagination to reality. Imagine it. Create it. Bring it to life. Dream beyond limits. Create beyond imagination. Every great story begins with an idea.";
 const PICKER = [["AI Visuals", "AI Videos"], ["Commercial Films", "Short Films"], ["Social Media Content", "Visual Trends"]];
 /* ======================================================= */
@@ -777,7 +781,9 @@ function spawnPhoto(x, y) {
   const r = aboutView.getBoundingClientRect();
   const fig = document.createElement("figure");
   fig.className = "pola";
-  const w = 60 + Math.random() * 35;
+  const src = ABOUT_PHOTOS[photoNext], wide = src.includes("/q");
+  const w = wide ? 110 + Math.random() * 50 : 60 + Math.random() * 35;
+  if (wide) fig.classList.add("wide");
   fig.style.cssText = `left:${x}px;top:${y}px;width:${w}px;--r:${(Math.random() * 16 - 8).toFixed(1)}deg`;
   fig.innerHTML = `<img src="${ABOUT_PHOTOS[photoNext]}" alt="">`;
   photoNext = (photoNext + 1) % ABOUT_PHOTOS.length;
